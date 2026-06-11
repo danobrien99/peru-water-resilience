@@ -1,0 +1,792 @@
+:root {
+  --bg: #f6f3eb;
+  --bg-alt: #ede7db;
+  --panel: #ffffff;
+  --panel-2: #f1ebdf;
+  --ink: #181816;
+  --ink-soft: #46433e;
+  --muted: #6e6a63;
+  --line: rgba(24, 24, 22, 0.12);
+  --line-strong: rgba(24, 24, 22, 0.2);
+  --accent: #00667d;
+  --accent-2: #2d8d8a;
+  --forest: #23362c;
+  --moss: #5c7660;
+  --gold: #b38843;
+  --danger: #a3573d;
+  --shadow: 0 18px 44px rgba(24, 24, 22, 0.08);
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family: "Barlow", "Libre Franklin", sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(0, 102, 125, 0.08), transparent 24%),
+    linear-gradient(180deg, #f8f5ee 0%, #f1ebdf 100%);
+  color: var(--ink);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(24, 24, 22, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(24, 24, 22, 0.025) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.2), transparent 68%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.app {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  min-height: 100vh;
+  gap: 26px;
+  padding: 22px 24px 28px;
+}
+
+/* Sidebar */
+.sidebar {
+  background:
+    linear-gradient(180deg, rgba(8, 20, 18, 0.95), rgba(26, 38, 31, 0.97));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  padding: 22px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  position: sticky;
+  top: 22px;
+  height: calc(100vh - 44px);
+  overflow: auto;
+  color: #f6f4ed;
+}
+
+.brand {
+  padding: 6px 8px 0;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 11px;
+  color: #b7d5d8;
+  margin-bottom: 8px;
+  font-family: "Fjalla One", sans-serif;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.08;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  font-family: "Fjalla One", sans-serif;
+}
+
+.brand p {
+  margin: 12px 0 0;
+  color: rgba(246, 244, 237, 0.76);
+  font-size: 12.5px;
+  line-height: 1.55;
+  letter-spacing: 0.02em;
+}
+
+.status-box {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  padding: 12px 14px;
+  display: grid;
+  gap: 6px;
+}
+
+.status-box strong {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-family: "Fjalla One", sans-serif;
+}
+.status-box span {
+  color: rgba(246, 244, 237, 0.76);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.nav-group-title {
+  color: rgba(246, 244, 237, 0.6);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  padding: 0 8px;
+  margin: 6px 0 2px;
+  font-family: "Fjalla One", sans-serif;
+}
+
+.nav {
+  display: grid;
+  gap: 6px;
+}
+
+.nav-btn {
+  border: 1px solid transparent;
+  background: transparent;
+  color: #fff;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 150ms ease;
+  font-family: inherit;
+}
+
+.nav-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.12);
+  transform: translateX(1px);
+}
+
+.nav-btn.active {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: inset 4px 0 0 #b7d5d8;
+}
+
+.icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #d7ebe8;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-family: "Fjalla One", sans-serif;
+  letter-spacing: 0.04em;
+}
+
+.nav-btn .label {
+  font-size: 13px;
+  letter-spacing: 0.01em;
+}
+.nav-btn .label small {
+  display: block;
+  color: rgba(246, 244, 237, 0.6);
+  font-size: 10.5px;
+  margin-top: 2px;
+  line-height: 1.35;
+}
+
+.sidebar-foot {
+  margin-top: auto;
+  color: rgba(246, 244, 237, 0.5);
+  font-size: 10.5px;
+  line-height: 1.5;
+  padding: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Main */
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(8px);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 22px;
+  z-index: 20;
+}
+
+.topbar-left h2 {
+  margin: 0;
+  font-size: 25px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  font-family: "Fjalla One", sans-serif;
+}
+
+.topbar-left p {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.topbar-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 999px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-family: "Fjalla One", sans-serif;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px rgba(0, 102, 125, 0.14);
+}
+
+/* Sections */
+.section {
+  display: grid;
+  gap: 18px;
+  animation: fade 220ms ease;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero {
+  background:
+    linear-gradient(120deg, rgba(10, 18, 16, 0.92), rgba(0, 102, 125, 0.62) 60%, rgba(45, 141, 138, 0.5)),
+    radial-gradient(circle at 80% 20%, rgba(105, 209, 176, 0.4), transparent 40%);
+  border: 1px solid rgba(24, 24, 22, 0.08);
+  border-radius: 20px;
+  padding: 34px;
+  box-shadow: var(--shadow);
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero h3 {
+  margin: 0;
+  font-size: 46px;
+  line-height: 1.04;
+  letter-spacing: 0.01em;
+  max-width: 16ch;
+  text-transform: uppercase;
+  font-family: "Fjalla One", sans-serif;
+}
+
+.hero p {
+  margin: 14px 0 18px;
+  max-width: 66ch;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.6;
+  font-size: 15.5px;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chip {
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #f7fbff;
+  text-transform: uppercase;
+  font-family: "Fjalla One", sans-serif;
+}
+
+.cards-4,
+.cards-3,
+.cards-2 {
+  display: grid;
+  gap: 16px;
+}
+.cards-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.cards-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.cards-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 18px;
+  min-width: 0;
+}
+
+.card.soft {
+  background: linear-gradient(180deg, #ffffff, #f7f2e8);
+}
+
+.card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.card-head h4 {
+  margin: 4px 0 0;
+  font-size: 20px;
+  letter-spacing: 0.01em;
+  line-height: 1.12;
+  text-transform: uppercase;
+  font-family: "Fjalla One", sans-serif;
+}
+
+.mini-label {
+  color: var(--muted);
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-family: "Fjalla One", sans-serif;
+}
+
+.badge {
+  padding: 7px 10px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  color: var(--accent);
+  background: rgba(0, 102, 125, 0.08);
+  border: 1px solid rgba(0, 102, 125, 0.16);
+  white-space: nowrap;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-family: "Fjalla One", sans-serif;
+}
+
+.badge.gold {
+  color: var(--gold);
+  background: rgba(179, 136, 67, 0.1);
+  border-color: rgba(179, 136, 67, 0.22);
+}
+.badge.moss {
+  color: var(--moss);
+  background: rgba(92, 118, 96, 0.12);
+  border-color: rgba(92, 118, 96, 0.24);
+}
+.badge.danger {
+  color: var(--danger);
+  background: rgba(163, 87, 61, 0.1);
+  border-color: rgba(163, 87, 61, 0.24);
+}
+
+.kpi {
+  display: grid;
+  gap: 6px;
+  padding: 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(24, 24, 22, 0.08);
+  background: linear-gradient(180deg, rgba(246, 243, 235, 0.68), rgba(255, 255, 255, 0.92));
+  min-width: 0;
+}
+
+.kpi strong {
+  font-size: 32px;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  font-family: "Fjalla One", sans-serif;
+}
+
+.kpi span {
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.kpi .mini-label {
+  margin-bottom: 2px;
+}
+
+h5.section-title {
+  margin: 0;
+  font-size: 21px;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  font-family: "Fjalla One", sans-serif;
+}
+
+.lede {
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.65;
+  max-width: 74ch;
+}
+
+.prose {
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.65;
+}
+.prose p {
+  margin: 0 0 12px;
+}
+.prose strong {
+  color: var(--ink);
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+/* Tables */
+.table-wrap {
+  overflow: auto;
+  border: 1px solid rgba(24, 24, 22, 0.08);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.table th,
+.table td {
+  padding: 12px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table th {
+  color: var(--ink-soft);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background: var(--panel-2);
+  font-family: "Fjalla One", sans-serif;
+  position: sticky;
+  top: 0;
+}
+
+.table td {
+  color: var(--ink-soft);
+}
+.table tr:last-child td {
+  border-bottom: none;
+}
+.table td strong {
+  color: var(--ink);
+}
+
+/* Step / flow */
+.flow {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.flow-step {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: linear-gradient(180deg, #ffffff, #f5efe3);
+  padding: 14px;
+  display: grid;
+  gap: 8px;
+  position: relative;
+}
+
+.flow-step .num {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: #fff;
+  font-family: "Fjalla One", sans-serif;
+  font-size: 13px;
+}
+
+.flow-step h6 {
+  margin: 0;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-family: "Fjalla One", sans-serif;
+  color: var(--ink);
+}
+
+.flow-step p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+/* Toggle buttons */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.78);
+  color: var(--ink-soft);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-family: "Fjalla One", sans-serif;
+  cursor: pointer;
+  transition: 140ms ease;
+}
+
+.toggle:hover {
+  border-color: var(--line-strong);
+}
+
+.toggle.active {
+  background: rgba(0, 102, 125, 0.1);
+  border-color: rgba(0, 102, 125, 0.28);
+  color: var(--accent);
+}
+
+.toggle .swatch {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* Module cards */
+.module {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+}
+
+.module .mnum {
+  width: 40px;
+  height: 40px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  font-family: "Fjalla One", sans-serif;
+  font-size: 15px;
+  color: #fff;
+  background: linear-gradient(180deg, var(--accent), var(--accent-2));
+}
+
+.module h6 {
+  margin: 0 0 2px;
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-family: "Fjalla One", sans-serif;
+}
+
+.module .ks {
+  color: var(--accent);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-family: "Fjalla One", sans-serif;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.module p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.callout {
+  border-left: 4px solid var(--accent);
+  background: rgba(0, 102, 125, 0.06);
+  border-radius: 0 10px 10px 0;
+  padding: 16px 18px;
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.callout strong {
+  color: var(--ink);
+}
+
+/* Reply box */
+.reply {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  padding: 26px 30px;
+  font-family: "Libre Franklin", "Barlow", sans-serif;
+  color: var(--ink-soft);
+  font-size: 14.5px;
+  line-height: 1.7;
+  max-width: 80ch;
+}
+
+.reply p {
+  margin: 0 0 14px;
+}
+
+.reply .sign {
+  margin-top: 18px;
+  color: var(--ink);
+}
+
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 102, 125, 0.28);
+  background: rgba(0, 102, 125, 0.1);
+  color: var(--accent);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-family: "Fjalla One", sans-serif;
+  cursor: pointer;
+}
+.copy-btn:hover {
+  background: rgba(0, 102, 125, 0.16);
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr;
+  gap: 18px;
+  min-width: 0;
+}
+
+.list {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 8px;
+  color: var(--ink-soft);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.bar {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(24, 24, 22, 0.12);
+  overflow: hidden;
+  margin-top: 8px;
+}
+.bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+
+.note {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.5;
+  font-style: italic;
+}
+
+/* Responsive */
+@media (max-width: 1080px) {
+  .app {
+    grid-template-columns: 1fr;
+  }
+  .sidebar {
+    position: relative;
+    height: auto;
+    top: 0;
+  }
+  .cards-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cards-3 {
+    grid-template-columns: 1fr;
+  }
+  .flow {
+    grid-template-columns: 1fr 1fr;
+  }
+  .two-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .cards-4,
+  .cards-2,
+  .flow {
+    grid-template-columns: 1fr;
+  }
+  .hero h3 {
+    font-size: 34px;
+  }
+}
